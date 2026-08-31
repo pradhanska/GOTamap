@@ -1,27 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Chronicle Map — Interactive Series Tracker</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Chronicle Map — The Known World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=IM+Fell+English:ital@0;1&family=MedievalSharp&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <div id="root"></div>
 
-  <!-- React 18 + Babel standalone via CDN — no build step required -->
+  <!-- React 18 + Babel standalone via CDN -->
   <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
   <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
   <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
 
   <script>
-    // Fetch + transform app.jsx ourselves (forcing the classic JSX runtime)
-    // instead of relying on Babel's auto <script type="text/babel"> scan,
-    // which defaults to the "automatic" runtime and injects an ES `import`
-    // statement — that throws inside a plain script tag and fails silently.
     fetch('app.jsx')
       .then(r => {
-        if(!r.ok) throw new Error('Could not load app.jsx (HTTP ' + r.status + '). Make sure you are running this over http://, not by double-clicking the file.');
+        if(!r.ok) throw new Error('Could not load app.jsx (HTTP ' + r.status + '). Ensure files are served over a local or web server.');
         return r.text();
       })
       .then(source => {
@@ -35,8 +34,8 @@
       })
       .catch(err => {
         document.getElementById('root').innerHTML =
-          '<div style="padding:40px;font-family:sans-serif;color:#e8d9b0;background:#1a140d;min-height:100vh;">' +
-          '<h2>Could not load the app</h2><p>' + err.message + '</p></div>';
+          '<div style="padding:40px;font-family:serif;color:#e8d5b5;background:#140e09;min-height:100vh;">' +
+          '<h2>Could not load Chronicle Map</h2><p>' + err.message + '</p></div>';
         console.error(err);
       });
   </script>
